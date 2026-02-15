@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>InkHub - Oficial</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+    <style>
+        body { margin:0; font-family: 'Segoe UI', Arial, sans-serif; background:#f4f4f4; color:#222; }
+        header { background:#ffd600; padding:15px 20px; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; z-index:100; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+        h1 { margin:0; font-size: 24px; letter-spacing: -1px; }
+        main { padding:20px; padding-bottom:80px; max-width: 1200px; margin: auto; }
+        a { text-decoration:none; color:#000; }
+
+        /* Menu */
+        .menu { position:relative; font-size:24px; cursor:pointer; padding: 5px 10px; }
+        .menu-content { display:none; position:absolute; right:0; top:40px; background:#fff; border-radius:6px; min-width:200px; box-shadow:0 4px 15px rgba(0,0,0,0.2); overflow: hidden; }
+        .menu-content a { display:block; padding:15px; border-bottom:1px solid #eee; font-size: 16px; transition: 0.3s; }
+        .menu-content a:hover { background:#ffd600; }
+        .menu:hover .menu-content { display:block; }
+
+        .page { display:none; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+        
+        /* Redes Sociais */
+        .social-container { display: flex; justify-content: center; gap: 40px; margin-top: 50px; }
+        .social-link { font-size: 60px; color: #222; transition: 0.3s; display: inline-block; animation: float 3s ease-in-out infinite; }
+        .social-link.insta:hover { color: #E1306C; }
+        .social-link.tiktok:hover { color: #000; }
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+        }
+        .tiktok { animation-delay: 1.5s; }
+
+        /* Estilo das Boxes e Botões */
+        .box { max-width:350px; margin:60px auto; background:#fff; padding:30px; text-align:center; border-radius:12px; box-shadow:0 8px 20px rgba(0,0,0,0.1); }
+        input { width:100%; padding:12px; margin:10px 0; border:1px solid #ddd; border-radius:8px; box-sizing:border-box; }
+        button { background:#ffd600; border:none; padding:14px 20px; font-weight:bold; border-radius:8px; cursor:pointer; width:100%; margin-top:10px; transition: 0.2s; }
+        button:hover { background: #e6c200; }
+
+        /* Grid de Mangás */
+        .manga-grid { display:grid; grid-template-columns:repeat(auto-fill, minmax(160px, 1fr)); gap:20px; margin-top:20px; }
+        .manga-card { background:#fff; padding:10px; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.1); text-align:center; cursor:pointer; transition: 0.2s; }
+        .manga-card img { width:100%; height:230px; object-fit:cover; border-radius:6px; margin-bottom:10px; }
+
+        /* Dashboard */
+        .dashboard { display:flex; flex-wrap:wrap; gap:30px; }
+        aside { width:220px; background:#fff6c2; padding:20px; border-radius:12px; display: flex; flex-direction: column; gap: 10px; }
+        aside button { margin-top: 0; }
+        .content { flex:1; min-width:300px; background: #fff; padding: 25px; border-radius: 12px; }
+
+        /* Leitor */
+        .reader-container { text-align:center; max-width:900px; margin:auto; background: #222; padding: 10px; border-radius: 10px; color: #fff; }
+        .reader-img { width:100%; max-height:85vh; object-fit:contain; }
+        .reader-nav { display:flex; justify-content:space-between; align-items: center; padding: 15px; }
+
+        /* QR Code Space */
+        #qrcode { margin-top: 40px; display: flex; justify-content: center; }
+
+        .seal { position:fixed; bottom:15px; right:15px; background:#000; color:#ffd600; padding:8px 15px; font-size:12px; border-radius:20px; font-weight: bold; }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>InkHub</h1>
+    <nav class="menu">
+        <i class="fas fa-bars"></i>
+        <div class="menu-content">
+            <a href="#home">Inicio</a>
+            <a href="#biblioteca">Biblioteca</a>
+            <a href="#dashboard">Dashboard</a>
+            <a href="#apoie">Apoie</a>
+            <a href="#redes">Redes Sociais</a>
+        </div>
+    </nav>
+</header>
+
+<main>
+    <section id="home" class="page">
+        <div style="text-align:center; margin-top:80px;">
+            <h2 style="font-size: 32px;">Bem-vindo ao InkHub</h2>
+            <p style="color:#666;">Mangas brasileiros independentes em um so lugar.</p>
+            <a href="#login"><button style="width:auto; padding:18px 50px;">Comecar Agora</button></a>
+        </div>
+    </section>
+
+    <section id="login" class="page">
+        <div class="box">
+            <h2>Entrar</h2>
+            <input type="text" placeholder="Usuario ou email">
+            <input type="password" placeholder="Senha">
+            <button onclick="location.hash='#biblioteca'">Entrar</button>
+        </div>
+    </section>
+
+    <section id="biblioteca" class="page">
+        <h2 style="border-left: 5px solid #ffd600; padding-left: 10px;">Minha Biblioteca</h2>
+        <div id="mangaGrid" class="manga-grid"></div>
+    </section>
+
+    <section id="dashboard" class="page">
+        <div class="dashboard">
+            <aside>
+                <p style="font-weight:bold; font-size:14px; margin-bottom:5px;">Gerenciar</p>
+                <a href="#biblioteca"><button style="background:#fff; border:1px solid #ccc; font-size:12px;">Ver Biblioteca</button></a>
+                
+                <hr style="width:100%; border:0; border-top:1px solid #e0d8b0;">
+                
+                <p style="font-weight:bold; font-size:14px; margin-bottom:5px;">Backup</p>
+                <button onclick="exportBackup()" style="background:#444; color:white; font-size:11px;">EXPORTAR BIBLIOTECA</button>
+                <button onclick="document.getElementById('importFile').click()" style="background:#444; color:white; font-size:11px;">IMPORTAR BACKUP</button>
+                <input type="file" id="importFile" style="display:none" accept=".json" onchange="importBackup(this)">
+
+                <hr style="width:100%; border:0; border-top:1px solid #e0d8b0;">
+
+                <button onclick="clearSystem()" style="background:#ff4444; color:white; font-size:11px;">LIMPAR TUDO</button>
+            </aside>
+            <div class="content">
+                <h2>Adicionar Novo Manga</h2>
+                <input type="text" id="mangaTitle" placeholder="Titulo do Manga">
+                <input type="file" id="mangaCover" accept="image/*">
+                <input type="file" id="mangaPages" accept="image/*" multiple onchange="showQueue(this)">
+                <div id="previewQueue" style="display:flex; gap:10px; overflow-x:auto; margin:15px 0; border:1px dashed #ccc; padding:10px;"></div>
+                <button onclick="saveManga()">Salvar Manga</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="leitor" class="page">
+        <div class="reader-container">
+            <h3 id="viewTitle"></h3>
+            <img id="readerImg" class="reader-img">
+            <div class="reader-nav">
+                <button onclick="changePage(-1)" style="width:80px; background:#ffd600; border:none; border-radius:5px; cursor:pointer;">Anterior</button>
+                <span id="pageCounter">0 / 0</span>
+                <button onclick="changePage(1)" style="width:80px; background:#ffd600; border:none; border-radius:5px; cursor:pointer;">Proxima</button>
+            </div>
+            <button onclick="location.hash='#biblioteca'" style="background:#444; color:#fff;">Fechar</button>
+        </div>
+    </section>
+
+    <section id="apoie" class="page">
+        <div class="box">
+            <h2>Apoie o Projeto</h2>
+            <p style="color:#666; font-size:14px;">Contribua para mantermos a plataforma no ar.</p>
+            <p style="font-weight:bold; margin-top:10px;">Chave PIX: 12 99256 5999</p>
+            <button onclick="generateQR()">Gerar QR Code PIX</button>
+            
+            <div id="qrcode"></div>
+        </div>
+    </section>
+
+    <section id="redes" class="page">
+        <div style="text-align:center; margin-top:50px;">
+            <h2>Nossas Redes Sociais</h2>
+            <div class="social-container">
+                <a href="https://www.instagram.com/inkhub.site" target="_blank" class="social-link insta">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="https://www.tiktok.com/@inkhub.site" target="_blank" class="social-link tiktok">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+            </div>
+            <p style="margin-top: 20px; font-weight: bold; color: #555;">@inkhub.site</p>
+        </div>
+    </section>
+</main>
+
+<div class="seal">© 2026 InkHub</div>
+
+<script>
+    let idb;
+    let dbMemory=[];
+    let activeManga=null;
+    let activeIdx=0;
+
+    const request = indexedDB.open("inkhub_db", 1);
+    request.onupgradeneeded = e => {
+        idb = e.target.result;
+        if(!idb.objectStoreNames.contains("mangas")) idb.createObjectStore("mangas", {keyPath: "id"});
+    };
+    request.onsuccess = e => { idb = e.target.result; loadMangas(); };
+
+    function loadMangas(){
+        const tx = idb.transaction("mangas", "readonly");
+        tx.objectStore("mangas").getAll().onsuccess = e => {
+            dbMemory = e.target.result || [];
+            renderLibrary();
+        };
+    }
+
+    function saveToDB(manga){ idb.transaction("mangas", "readwrite").objectStore("mangas").put(manga); }
+
+    function clearSystem(){
+        if(confirm("Apagar tudo? Isso removerá todos os mangás salvos localmente.")) idb.transaction("mangas", "readwrite").objectStore("mangas").clear().onsuccess = () => location.reload();
+    }
+
+    function showQueue(input){
+        const queue = document.getElementById("previewQueue");
+        queue.innerHTML = "";
+        Array.from(input.files).forEach((file, i) => {
+            const reader = new FileReader();
+            reader.onload = e => {
+                queue.innerHTML += `<div style="flex:0 0 60px;"><img src="${e.target.result}" style="width:60px; height:80px; object-fit:cover;"><br><span style="font-size:10px;">Pag ${i+1}</span></div>`;
+            };
+            reader.readAsDataURL(file);
+        });
+    }
+
+    async function saveManga(){
+        const title = document.getElementById("mangaTitle").value;
+        const pages = document.getElementById("mangaPages").files;
+        if(!title || pages.length === 0) return alert("Preencha os campos.");
+        const coverFile = document.getElementById("mangaCover").files[0];
+        let cover = coverFile ? await coverFile.arrayBuffer() : null;
+        const pagesData = [];
+        for(let f of pages) pagesData.push(await f.arrayBuffer());
+        saveToDB({ id: Date.now(), title, cover, pages: pagesData });
+        alert("Manga salvo!");
+        location.hash = "#biblioteca";
+        loadMangas();
+    }
+
+    function renderLibrary(){
+        const grid = document.getElementById("mangaGrid");
+        grid.innerHTML = dbMemory.length === 0 ? "<p>Sua biblioteca está vazia.</p>" : "";
+        dbMemory.forEach(m => {
+            const card = document.createElement("div");
+            card.className = "manga-card";
+            const coverURL = m.cover ? URL.createObjectURL(new Blob([m.cover])) : "https://via.placeholder.com/150x210?text=Sem+Capa";
+            card.innerHTML = `<img src="${coverURL}"><div>${m.title}</div>`;
+            card.onclick = () => { activeManga=m; activeIdx=0; updateReader(); location.hash="#leitor"; };
+            grid.appendChild(card);
+        });
+    }
+
+    function updateReader(){
+        if(!activeManga) return;
+        const blob = new Blob([activeManga.pages[activeIdx]]);
+        document.getElementById("readerImg").src = URL.createObjectURL(blob);
+        document.getElementById("pageCounter").innerText = `${activeIdx + 1} / ${activeManga.pages.length}`;
+        document.getElementById("viewTitle").innerText = activeManga.title;
+    }
+
+    function changePage(d){
+        const n = activeIdx + d;
+        if(n >= 0 && n < activeManga.pages.length){ activeIdx = n; updateReader(); }
+    }
+
+    // Exportar Backup
+    function exportBackup() {
+        if(dbMemory.length === 0) return alert("Biblioteca vazia!");
+        
+        // Converte ArrayBuffers para strings Base64 para poder salvar no JSON
+        const backupData = dbMemory.map(m => ({
+            ...m,
+            cover: m.cover ? btoa(String.fromCharCode(...new Uint8Array(m.cover))) : null,
+            pages: m.pages.map(p => btoa(String.fromCharCode(...new Uint8Array(p))))
+        }));
+
+        const blob = new Blob([JSON.stringify(backupData)], {type: "application/json"});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `inkhub_backup_${new Date().toLocaleDateString()}.json`;
+        a.click();
+    }
+
+    // Importar Backup
+    function importBackup(input) {
+        const file = input.files[0];
+        if(!file) return;
+        const reader = new FileReader();
+        reader.onload = async (e) => {
+            try {
+                const data = JSON.parse(e.target.result);
+                for(let m of data) {
+                    // Converte de volta de Base64 para ArrayBuffer
+                    const coverBuffer = m.cover ? Uint8Array.from(atob(m.cover), c => c.charCodeAt(0)).buffer : null;
+                    const pagesBuffers = m.pages.map(p => Uint8Array.from(atob(p), c => c.charCodeAt(0)).buffer);
+                    
+                    saveToDB({
+                        id: m.id,
+                        title: m.title,
+                        cover: coverBuffer,
+                        pages: pagesBuffers
+                    });
+                }
+                alert("Backup restaurado com sucesso!");
+                loadMangas();
+            } catch(err) {
+                alert("Erro ao ler arquivo de backup.");
+            }
+        };
+        reader.readAsText(file);
+    }
+
+    function generateQR(){
+        const box = document.getElementById("qrcode");
+        box.innerHTML = "";
+        new QRCode(box, { text: "12992565999", width: 180, height: 180 });
+    }
+
+    function navigate(){
+        const hash = location.hash || "#home";
+        document.querySelectorAll(".page").forEach(p => p.style.display = "none");
+        const target = document.querySelector(hash);
+        if(target) target.style.display = "block";
+        else document.getElementById("home").style.display = "block";
+    }
+
+    window.addEventListener("hashchange", navigate);
+    window.onload = navigate;
+</script>
+
+</body>
+</html>
